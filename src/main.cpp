@@ -67,7 +67,10 @@ class $modify(EditorToolsPopup, EditorCommandsPopup) {
     };
 
     void onCommand(CCObject* sender) {
-        if (typeinfo_cast<CCNode*>(sender)->getID() == "select-all-high-detail"_spr) {
+        auto button = typeinfo_cast<CCNode*>(sender);
+        if (!button) return;
+
+        if (button->getID() == "select-all-high-detail"_spr) {
             auto editor = LevelEditorLayer::get();
             static_cast<CustomEditorLayer*>(editor)->selectHD();            
         } else EditorCommandsPopup::onCommand(sender);
