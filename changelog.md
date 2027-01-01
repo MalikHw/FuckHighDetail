@@ -1,3 +1,6 @@
+## v1.0.7
+- Fixed code mistake
+
 ## v1.0.6
 - Improved button code
 
