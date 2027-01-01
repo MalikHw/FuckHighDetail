@@ -82,7 +82,7 @@ class $modify(EditorToolsPopup, EditorCommandsPopup) {
 
         if (m_fields->m_custom && static_cast<int>(task) == 20) {
             if (auto menu = this->m_scrollContentMenu) {
-                if (!menu->getChildrenCount() == 0) return;
+                if (menu->getChildrenCount() == 0) return;
 
                 auto button = menu->getChildByIndex(-1)->getChildByIndex(0);
                 if (!button || button->getParent()->getTag() != 20) return;
