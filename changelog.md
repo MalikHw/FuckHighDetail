@@ -1,3 +1,9 @@
+## v1.0.7
+- Fixed code mistake
+
+## v1.0.6
+- Improved button code
+
 ## v1.0.5
 - Updated to Geode V6
 - Added settings (and keybind)

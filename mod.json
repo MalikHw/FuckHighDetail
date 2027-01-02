@@ -1,12 +1,12 @@
 {
-    "geode": "6.0.0-beta.1",
+    "geode": "6.0.0",
     "gd": {
         "win": "2.2091",
         "mac": "2.2091",
         "android": "2.2091",
         "ios": "2.2091"
     },
-    "version": "1.0.5",
+    "version": "1.0.7",
     "id": "malikhw47.select-all-hdm",
     "name": "Select All High Detail",
     "developers": ["MalikHw47", "Ion Ion"],

@@ -62,21 +62,46 @@ class $modify(CustomEditorLayer, LevelEditorLayer) {
 };
 
 class $modify(EditorToolsPopup, EditorCommandsPopup) {
-    void onCommand(CCObject* sender) {
-        auto button = typeinfo_cast<CCNode*>(sender)->getChildByIndex(0);
-        auto label = button->getChildByType<CCLabelBMFont>();
+    struct Fields {
+        bool m_custom = false;
+    };
 
-        if (std::string(label->getString()) == "Select All High Detail") {
+    void onCommand(CCObject* sender) {
+        auto button = typeinfo_cast<CCNode*>(sender);
+        if (!button) return;
+
+        if (button->getID() == "select-all-high-detail"_spr) {
             auto editor = LevelEditorLayer::get();
             static_cast<CustomEditorLayer*>(editor)->selectHD();            
         } else EditorCommandsPopup::onCommand(sender);
+    }
+
+    void addCommandButton(char const* text, EditorCommand task) {
+        EditorCommandsPopup::addCommandButton(text, task);
+        if (std::string(text) != "Select All High Detail") return;
+
+        if (m_fields->m_custom && static_cast<int>(task) == 20) {
+            if (auto menu = this->m_scrollContentMenu) {
+                if (menu->getChildrenCount() == 0) return;
+
+                auto button = menu->getChildByIndex(-1)->getChildByIndex(0);
+                if (!button || button->getParent()->getTag() != 20) return;
+
+                auto label = button->getChildByType<CCLabelBMFont>();
+                if (std::string(label->getString()) == "Select All High Detail")
+                    button->getParent()->setID("select-all-high-detail"_spr);
+            }
+        }
     }
 
     void onBuildWindowContent() {
         EditorCommandsPopup::onBuildWindowContent();
         if (!Mod::get()->getSettingValue<bool>("enabled")) return;
 
+        m_fields->m_custom = true;
         addCommandButton("Select All High Detail", static_cast<EditorCommand>(20));
+
+        m_fields->m_custom = false;
         layoutCommandButtons();
     }
 };

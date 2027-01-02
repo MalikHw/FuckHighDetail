@@ -2,6 +2,8 @@ name: Build Geode Mod
 
 on:
   push:
+    branches:
+      - '**'
 
 jobs:
   build:
@@ -9,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         config:
-        - target: win
-        - target: macm1
-        - target: macintel
-        - target: ios
-        - target: android32
-        - target: android64
+          - target: win
+          - target: macm1
+          - target: macintel
+          - target: ios
+          - target: android32
+          - target: android64
 
     name: Build ${{ matrix.config.target }}
     runs-on: ubuntu-latest
@@ -22,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: geode-sdk/build-geode-mod-docker@main
+      - uses: geode-sdk/build-geode-mod-docker@v1
         with:
           target: ${{ matrix.config.target }}
           upload: true
@@ -33,6 +35,6 @@ jobs:
     needs: ['build']
 
     steps:
-      - uses: geode-sdk/build-geode-mod-docker/merge@main
+      - uses: geode-sdk/build-geode-mod-docker/merge@v1
         with:
           upload: true
